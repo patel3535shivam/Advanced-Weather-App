@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advanced Weather Forecast</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="header-top">
+
+                <h1>🌤️ Weather Forecast</h1>
+
+                <button id="themeBtn" class="theme-btn">
+                    🌙 Dark Mode
+                </button>
+
+            </div>
+
+            <div class="search-area">
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search city..."
+                    autocomplete="off"
+                >
+
+                <button id="searchBtn">
+                    Search
+                </button>
+
+                <button id="locationBtn">
+                    📍 My Location
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- LOADING -->
+        <div id="loading" class="loading">
+
+            <div class="spinner"></div>
+
+            <p>Getting weather data...</p>
+
+        </div>
+
+
+        <!-- ERROR -->
+        <div id="error" class="error"></div>
+
+
+        <main id="weatherContainer" class="weather-container">
+
+
+            <!-- CURRENT WEATHER -->
+            <section class="current-weather">
+
+                <div class="location-info">
+
+                    <h2 id="cityName">
+                        Search a city
+                    </h2>
+
+                    <p id="date">
+                        --
+                    </p>
+
+                </div>
+
+
+                <div class="main-weather">
+
+                    <div
+                        id="weatherIcon"
+                        class="weather-icon"
+                    >
+                        🌤️
+                    </div>
+
+                    <div>
+
+                        <div
+                            id="temperature"
+                            class="temperature"
+                        >
+                            --°C
+                        </div>
+
+                        <p id="condition">
+                            --
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- WEATHER DETAILS -->
+                <div class="weather-details">
+
+                    <div class="detail-card">
+
+                        <span>🌡️</span>
+
+                        <p>Feels Like</p>
+
+                        <strong id="feelsLike">
+                            --°C
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <span>💧</span>
+
+                        <p>Humidity</p>
+
+                        <strong id="humidity">
+                            --%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <span>💨</span>
+
+                        <p>Wind</p>
+
+                        <strong id="wind">
+                            -- km/h
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <span>☀️</span>
+
+                        <p>UV Index</p>
+
+                        <strong id="uv">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <span>🌅</span>
+
+                        <p>Sunrise</p>
+
+                        <strong id="sunrise">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <span>🌇</span>
+
+                        <p>Sunset</p>
+
+                        <strong id="sunset">
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- HOURLY FORECAST -->
+            <section class="forecast-section">
+
+                <div class="section-title">
+
+                    <h2>🕐 Hourly Forecast</h2>
+
+                    <span>Next 24 Hours</span>
+
+                </div>
+
+                <div
+                    id="hourlyForecast"
+                    class="hourly-container"
+                ></div>
+
+            </section>
+
+
+            <!-- 7 DAY FORECAST -->
+            <section class="forecast-section">
+
+                <div class="section-title">
+
+                    <h2>📅 7-Day Forecast</h2>
+
+                    <span>Daily Weather</span>
+
+                </div>
+
+                <div
+                    id="dailyForecast"
+                    class="daily-container"
+                ></div>
+
+            </section>
+
+
+            <!-- SMART WEATHER ALERTS -->
+            <section class="forecast-section">
+
+                <div class="section-title">
+
+                    <h2>🔔 Weather Alerts</h2>
+
+                    <span>Smart Alerts</span>
+
+                </div>
+
+                <div
+                    id="weatherAlerts"
+                    class="alerts-container"
+                ></div>
+
+            </section>
+
+
+            <!-- AIR QUALITY -->
+            <section class="forecast-section">
+
+                <div class="section-title">
+
+                    <h2>🌫️ Air Quality</h2>
+
+                    <span id="aqiStatus">
+                        --
+                    </span>
+
+                </div>
+
+
+                <div class="aqi-main">
+
+                    <div class="aqi-circle">
+
+                        <span id="aqiValue">
+                            --
+                        </span>
+
+                        <small>
+                            US AQI
+                        </small>
+
+                    </div>
+
+
+                    <div class="aqi-info">
+
+                        <h3 id="aqiText">
+                            --
+                        </h3>
+
+                        <p>
+                            Current air quality
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="pollutants">
+
+                    <div class="pollutant-card">
+
+                        <span>PM2.5</span>
+
+                        <strong id="pm25">
+                            --
+                        </strong>
+
+                        <small>μg/m³</small>
+
+                    </div>
+
+
+                    <div class="pollutant-card">
+
+                        <span>PM10</span>
+
+                        <strong id="pm10">
+                            --
+                        </strong>
+
+                        <small>μg/m³</small>
+
+                    </div>
+
+
+                    <div class="pollutant-card">
+
+                        <span>CO</span>
+
+                        <strong id="co">
+                            --
+                        </strong>
+
+                        <small>μg/m³</small>
+
+                    </div>
+
+
+                    <div class="pollutant-card">
+
+                        <span>NO₂</span>
+
+                        <strong id="no2">
+                            --
+                        </strong>
+
+                        <small>μg/m³</small>
+
+                    </div>
+
+
+                    <div class="pollutant-card">
+
+                        <span>O₃</span>
+
+                        <strong id="o3">
+                            --
+                        </strong>
+
+                        <small>μg/m³</small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- WEATHER TIPS -->
+            <section class="forecast-section">
+
+                <div class="section-title">
+
+                    <h2>💡 Weather Tips</h2>
+
+                    <span>Smart Recommendations</span>
+
+                </div>
+
+                <div
+                    id="weatherTips"
+                    class="tips-container"
+                ></div>
+
+            </section>
+
+
+        </main>
+<footer class="footer">
+    <p>🌤️ Advanced Weather Forecast</p>
+    <p>Built with HTML, CSS & JavaScript</p>
+    <p>Weather data powered by Open-Meteo</p>
+</footer>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
