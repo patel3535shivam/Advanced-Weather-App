@@ -1,9 +1,12 @@
-
 # 🌤️ Advanced Weather Forecast App
 
-A responsive weather forecast web application built using HTML, CSS and JavaScript.
+A responsive and feature-rich weather forecast web application built using HTML, CSS, and JavaScript.
 
-## Features
+## 🚀 Live Demo
+
+👉 https://advanced-weather-app-plum.vercel.app/
+
+## ✨ Features
 
 - 🌍 Search weather by city
 - 📍 Current location weather
@@ -12,21 +15,28 @@ A responsive weather forecast web application built using HTML, CSS and JavaScri
 - 💨 Wind speed
 - ☀️ UV Index
 - 🌅 Sunrise & Sunset
-- 🕐 24-hour forecast
+- ⏰ 24-hour forecast
 - 📅 7-day forecast
 - 🌫️ Air Quality Index
 - ⚠️ Smart Weather Alerts
 - 💡 Weather Tips
+- 🌙 Dark Mode
 - 📱 Responsive design
-- 🌙 Dark mode
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript
 - Weather API
+- Geolocation API
 
-## Project
+## 📂 Project Structure
 
-Developed as a frontend web development project.
+```text
+Advanced-Weather-App/
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
